@@ -22,7 +22,20 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       title: 'ElevenLabs Demo',
       theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF6750A4)),
+        colorScheme: ColorScheme(
+          brightness: Brightness.light,
+          primary: const Color(0xFF1565C0),      // Mavi
+          onPrimary: Colors.white,               // Beyaz
+          secondary: const Color(0xFF90A4AE),    // Gri
+          onSecondary: Colors.white,
+          background: Colors.white,              // Beyaz arka plan
+          onBackground: const Color(0xFF263238), // Koyu gri yazı
+          surface: const Color(0xFFF3F7FA),      // Açık gri yüzeyler
+          onSurface: const Color(0xFF263238),
+          error: Colors.red,
+          onError: Colors.white,
+        ),
+        scaffoldBackgroundColor: Colors.white,
         useMaterial3: true,
       ),
       home: const HomePage(),

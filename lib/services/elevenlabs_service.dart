@@ -17,7 +17,7 @@ class ElevenLabsService {
   }
   String get _voiceId {
     final v = dotenv.env['ELEVENLABS_VOICE_ID']?.trim();
-    return (v == null || v.isEmpty) ? 'rSuyucEH95GpZEfLV0AM' : v;
+    return (v == null || v.isEmpty) ? 'QDBL6ATWz3YtwddGAE6E' : v;
   }
   String get _sttModel {
     final raw = dotenv.env['ELEVENLABS_STT_MODEL']?.trim();
@@ -98,24 +98,18 @@ class ElevenLabsService {
       ..headers['xi-api-key'] = _apiKey
       ..headers['accept'] = 'application/json'
       ..fields['model_id'] = selectedModel
-      // Force Turkish recognition; avoid auto language switching
-      ..fields['language'] = 'tr'
-      ..fields['translate'] = 'true'
-      ..fields['target_language'] = 'tr'
-      ..fields['task'] = 'transcribe'
-      ..fields['initial_prompt'] = 'Lutfen yalnizca Turkce olarak transkribe et.'
       ..files.add(http.MultipartFile.fromBytes(
         'file',
         bytes,
-        filename: mimeType.contains('ogg') ? 'input.ogg' : (mimeType.contains('webm') ? 'input.webm' : 'input.m4a'),
+        filename: 'audio.${mimeType.split('/').last}',
         contentType: MediaType.parse(mimeType),
       ));
 
     final streamed = await request.send();
     final body = await streamed.stream.bytesToString();
+    print('speech-to-text RESPONSE: $body');
     if (streamed.statusCode != 200) {
-      // Surface server error details to caller for debugging
-      throw Exception('STT failed: ${streamed.statusCode} $body');
+      throw Exception('STT failed:  ${streamed.statusCode} $body');
     }
     final decoded = jsonDecode(body) as Map<String, dynamic>;
     return decoded['text'] as String? ?? decoded['transcript'] as String? ?? '';
